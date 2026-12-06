@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random X Post</title>
+</head>
+<body>
+  <p>ランダムに転送しています...</p>
+
+  <script>
+    // 転送先のXワンクリックポストURL
+    const destinations = [
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E6%84%9BMUST%20BE%22%20(Ai%20MUST%20BE)%20by%20Sakurazaka46%20%F0%9F%8C%B8%0A%0ANext%20year%2C%20Sakurazaka46%20will%20embark%20on%20an%20arena%20tour%20in%20Japan%20and%20their%20first-ever%20Asia%20tour!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0A%20https%3A%2F%2Fx.com%2Fsakurazaka46%2Fstatus%2F2121573865616814321%2Fvideo%2F1", // アリーナツアー&アジアツアー
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E6%84%9BMUST%20BE%22%20(Ai%20MUST%20BE)%20by%20Sakurazaka46%20%F0%9F%8C%B8%0A%0ATheir%20performance%20of%20this%20song%20at%20Sakurazaka46's%206th%20Year%20Anniversary%20Live%20was%20absolutely%20incredible!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0A%20https%3A%2F%2Fx.com%2Fsakurazaka46%2Fstatus%2F2104245104034943340%2Fvideo%2F1", // アニラ素晴らしかった
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E6%84%9BMUST%20BE%22%20(Ai%20MUST%20BE)%20by%20Sakurazaka46%20%F0%9F%8C%B8%0A%0ASo%20happy%20it%20came%20in%20at%20No.%2021%20in%20the%20WPVR%20NYC%20Top%2030%20Most%20Requested%20Songs!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0A%20https%3A%2F%2Fx.com%2Fplatinumvibes8%2Fstatus%2F2127763656540606567%2Fphoto%2F1", // WPVR21位
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E6%84%9BMUST%20BE%22%20(Ai%20MUST%20BE)%20by%20Sakurazaka46%20%F0%9F%8C%B8%0A%0AThis%20song%20marks%20Airi%20Taniguchi%E2%80%99s%20first%20time%20as%20the%20center%20of%20a%20Sakurazaka46%20single%20title%20track!%20%F0%9F%8C%B8%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0A%20https%3A%2F%2Fx.com%2Fsakurazaka46%2Fstatus%2F2099302388310171768%2Fvideo%2F1", // 谷口愛季表題初センター
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E6%84%9BMUST%20BE%22%20by%20Sakurazaka46%20%F0%9F%8C%B8%0Ahttps%3A%2F%2Fyoutu.be%2FSp4xl7wtqtc%0A%0AOur%20captain%20Rina%20Matsuda%20has%20announced%20her%20graduation%20from%20the%20group.%20This%20will%20be%20her%20final%20single%20title%20track%20with%20Sakurazaka46.%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny", // 松田里奈最後のシングル
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E6%84%9BMUST%20BE%22%20by%20Sakurazaka46%20%F0%9F%8C%B8%0Ahttps%3A%2F%2Fyoutu.be%2FSp4xl7wtqtc%0A%0ASecond-generation%20member%20Hono%20Tamura%20has%20announced%20her%20graduation.%20This%20song%20will%20be%20her%20final%20single%20title%20track%20with%20Sakurazaka46.%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny", // 田村保乃最後のシングル
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22%E6%84%9BMUST%20BE%22%20(Ai%20MUST%20BE)%20by%20Sakurazaka46%20%F0%9F%8C%B8%0Ahttps%3A%2F%2Fyoutu.be%2FSp4xl7wtqtc%0A%0AI'm%20really%20looking%20forward%20to%20hearing%20it%20on%20WPVR!%0AThank%20you%2C%20as%20always!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny" // オンエア楽しみ
+    ];
+
+    // ランダムにひとつ選択
+    const index = Math.floor(
+      Math.random() * destinations.length
+    );
+
+    // 選んだURLに転送
+    window.location.replace(destinations[index]);
+  </script>
+</body>
+</html>
