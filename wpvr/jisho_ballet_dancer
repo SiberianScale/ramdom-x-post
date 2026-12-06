@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random X Post</title>
+</head>
+<body>
+  <p>ランダムに転送しています...</p>
+
+  <script>
+    // 転送先のXワンクリックポストURL
+    const destinations = [
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E8%87%AA%E7%A7%B0%E3%83%90%E3%83%AC%E3%82%A8%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC%22%20(Jisho%20Ballet%20Dancer)%20by%20Sakurazaka46%20%F0%9F%8C%B8%0A%0AThe%20%2216th%20Single%20BACKS%20LIVE!!%22%20concert%2C%20featuring%20this%20song%2C%20will%20take%20place%20on%20December%2015%20and%2016!!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0Ahttps%3A%2F%2Fsakurazaka46.com%2Fs%2Fs46%2Fpage%2Fbackslive_16th%3Fima%3D0000", // 12/15・16BACKS LIVE!
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E8%87%AA%E7%A7%B0%E3%83%90%E3%83%AC%E3%82%A8%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC%22%20(Jisho%20Ballet%20Dancer)%20by%20Sakurazaka46%20%F0%9F%8C%B8%0A%0ATheir%20performance%20of%20this%20song%20at%20Sakurazaka46%206th%20Year%20Anniversary%20Live%20drove%20Buddies%20wild!!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0Ahttps%3A%2F%2Fyoutu.be%2FG0NTHaW8eXw", // アニラでBuddies熱狂
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22Jisho%20Ballet%20Dancer%22%20(%E8%87%AA%E7%A7%B0%E3%83%90%E3%83%AC%E3%82%A8%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC)%20by%20Sakurazaka46%F0%9F%8C%B8%0A%0AReina%20Odakura%20has%20been%20chosen%20as%20the%20center%20of%20the%20BACKS%20song%20on%20Sakurazaka46%E2%80%99s%2016th%20single!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0A%20https%3A%2F%2Fx.com%2Fsakurazaka46%2Fstatus%2F2102219776978477251%2Fvideo%2F1", // 小田倉麗奈BACKSセンター
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22%E8%87%AA%E7%A7%B0%E3%83%90%E3%83%AC%E3%82%A8%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC%22%20(Jisho%20Ballet%20Dancer)%20by%20Sakurazaka46%20%F0%9F%8C%B8%0A%0ASo%20happy%20it%20came%20in%20at%20No.%2023%20in%20the%20WPVR%20NYC%20Top%2030%20Most%20Requested%20Songs!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0A%20https%3A%2F%2Fx.com%2Fplatinumvibes8%2Fstatus%2F2127763656540606567%2Fphoto%2F1", // WPVR23位
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22Jisho%20Ballet%20Dancer%22%20(%E8%87%AA%E7%A7%B0%E3%83%90%E3%83%AC%E3%82%A8%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC)%20by%20Sakurazaka46%F0%9F%8C%B8%0Ahttps%3A%2F%2Fyoutu.be%2FG0NTHaW8eXw%0A%0ABe%20sure%20to%20check%20out%20the%20intense%20yet%20beautiful%20music%20video%2C%20too!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny", // MV
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22Jisho%20Ballet%20Dancer%22%20(%E8%87%AA%E7%A7%B0%E3%83%90%E3%83%AC%E3%82%A8%E3%83%80%E3%83%B3%E3%82%B5%E3%83%BC)%20by%20Sakurazaka46%F0%9F%8C%B8%0Ahttps%3A%2F%2Fyoutu.be%2FG0NTHaW8eXw%0A%0AI'm%20looking%20forward%20to%20hearing%20this%20song%20on%20WPVR%20again!%0AThank%20you%2C%20as%20always!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny" // オンエア期待
+    ];
+
+    // ランダムにひとつ選択
+    const index = Math.floor(
+      Math.random() * destinations.length
+    );
+
+    // 選んだURLに転送
+    window.location.replace(destinations[index]);
+  </script>
+</body>
+</html>
