@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random X Post</title>
+</head>
+<body>
+  <p>ランダムに転送しています...</p>
+
+  <script>
+    // 転送先のXワンクリックポストURL
+    const destinations = [
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22TOKYO%20SNOW%22%20by%20Sakurazaka46%20%F0%9F%97%BC%E2%9D%84%0Ahttps%3A%2F%2Fopen.spotify.com%2Fintl-ja%2Ftrack%2F307SI8AgVvBbNTkNrETKHW%0A%0AWe're%20looking%20forward%20to%20hearing%20this%20winter%20song%20on%20WPVR!%20Thank%20you%2C%20as%20always!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny", // 冬の曲オンエア希望
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22TOKYO%20SNOW%22%20by%20Sakurazaka46%20%F0%9F%8C%B8%0Ahttps%3A%2F%2Fyoutu.be%2F3SH02vyQ8p4%0A%0ABe%20sure%20to%20check%20out%20their%20newly%20released%20Dance%20Practice%20Video!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny", // ダンプラ
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8!%0AA%20request%20from%20Japan%3A%0A%22TOKYO%20SNOW%22%20by%20Sakurazaka46%20%F0%9F%8C%B8%0A%0ASo%20happy%20it%20came%20in%20at%20No.%2025%20in%20the%20WPVR%20NYC%20Top%2030%20Most%20Requested%20Songs!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny%0A%20https%3A%2F%2Fx.com%2Fplatinumvibes8%2Fstatus%2F2130630828770161010%2Fphoto%2F1", // WPVR25位
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22TOKYO%20SNOW%22%20by%20Sakurazaka46%20%F0%9F%97%BC%E2%9D%84%0Ahttps%3A%2F%2Fopen.spotify.com%2Fintl-ja%2Ftrack%2F307SI8AgVvBbNTkNrETKHW%0A%0AThank%20you%2C%20as%20always%2C%20for%20supporting%20Sakurazaka46%F0%9F%8C%B8%0A%20%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny" // いつも櫻坂応援ありがとう
+    ];
+
+    // ランダムにひとつ選択
+    const index = Math.floor(
+      Math.random() * destinations.length
+    );
+
+    // 選んだURLに転送
+    window.location.replace(destinations[index]);
+  </script>
+</body>
+</html>
