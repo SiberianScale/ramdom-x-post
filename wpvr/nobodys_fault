@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random X Post</title>
+</head>
+<body>
+  <p>ランダムに転送しています...</p>
+
+  <script>
+    // 転送先のXワンクリックポストURL
+    const destinations = [
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22Nobody's%20fault%22%20by%20Sakurazaka46%20%F0%9F%8C%B8%0Ahttps%3A%2F%2Fyoutu.be%2FfagRTasDcKo%0A%0ASakurazaka46's%20debut%20song%20celebrates%20its%206th%20anniversary%20of%20release%20on%20December%209!%20%F0%9F%8E%82%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny", // 12/9リリース6周年 
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22Nobody's%20fault%22%20by%20Sakurazaka46%20%F0%9F%8C%B8%0Ahttps%3A%2F%2Fopen.spotify.com%2Fintl-ja%2Ftrack%2F7mOPqaJicc6WdPCZqumP4e%0A%0AThis%20song%20is%20where%20Sakurazaka46%E2%80%99s%20journey%20to%20the%20National%20Stadium%20began%20over%20the%20past%20five%20years.%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny", // 国立への旅の出発点
+      "https://twitter.com/intent/tweet?text=Hi%2C%20%40platinumvibes8%20!%0AA%20request%20from%20Japan%3A%0A%22Nobody's%20fault%22%20by%20Sakurazaka46%20%F0%9F%8C%B8%0Ahttps%3A%2F%2Fyoutu.be%2FfagRTasDcKo%0A%0AI'm%20looking%20forward%20to%20hearing%20it%20on%20WPVR%20again!%0AThank%20you%2C%20as%20always!%0A%23wpvrrequests%20%23Sakurazaka46%20%23%E6%AB%BB%E5%9D%8246_wpvr_ny" // オンエア楽しみ
+    ];
+
+    // ランダムにひとつ選択
+    const index = Math.floor(
+      Math.random() * destinations.length
+    );
+
+    // 選んだURLに転送
+    window.location.replace(destinations[index]);
+  </script>
+</body>
+</html>
